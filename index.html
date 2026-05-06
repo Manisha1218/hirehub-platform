@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerForge AI - Interview & Career Acceleration Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-elevated: #111113;
+            --bg-card: #18181b;
+            --fg: #fafafa;
+            --fg-muted: #71717a;
+            --fg-dim: #3f3f46;
+            --accent: #a3e635;
+            --accent-dim: rgba(163, 230, 53, 0.1);
+            --accent-glow: rgba(163, 230, 53, 0.3);
+            --secondary: #22d3ee;
+            --secondary-dim: rgba(34, 211, 238, 0.1);
+            --tertiary: #f472b6;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --success: #34d399;
+            --border: #27272a;
+            --border-subtle: #1f1f23;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Noise Texture */
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Gradient Orbs */
+        .gradient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.15) 0%, transparent 70%);
+            bottom: -150px;
+            left: -100px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--fg-dim);
+        }
+
+        /* Components */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--fg-dim);
+        }
+
+        .card-glass {
+            background: rgba(24, 24, 27, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Space Grotesk', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fg);
+            font-weight: 500;
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--fg-muted);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            color: var(--fg);
+            background: var(--bg-elevated);
+        }
+
+        .input-field {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: var(--fg);
+            width: 100%;
+            transition: all 0.2s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+
+        .input-field::placeholder {
+            color: var(--fg-muted);
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tag-accent {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .tag-secondary {
+            background: var(--secondary-dim);
+            color: var(--secondary);
+        }
+
+        .tag-muted {
+            background: rgba(113, 113, 122, 0.15);
+            color: var(--fg-muted);
+        }
+
+        /* Progress */
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            padding: 8px 12px;
+            color: var(--fg-muted);
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--fg);
+            background: var(--bg-elevated);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            opacity: 0;
+            animation: pageEnter 0.4s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stat Card */
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Score Ring */
+        .score-ring {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+
+        .score-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .score-ring-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        /* Interview Timer */
+        .timer-ring {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .timer-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        /* Stagger Animation */
+        .stagger {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .stagger.visible {
+            animation: staggerIn 0.5s ease forwards;
+        }
+
+        @keyframes staggerIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Pulse */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Glow effect */
+        .glow-accent {
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        /* Code block */
+        .code-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+
+        /* Upload zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        /* Feature card hover */
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-dim) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Skill badge */
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 560px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Focus states */
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; color: black; }
+            .card, .card-glass { background: white; border-color: #ddd; }
+        }
+
+        /* Question card */
+        .question-card {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .question-card::before {
+            content: 'Q';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            color: var(--bg);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Answer typing animation */
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1s ease-in-out infinite;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Achievement badge */
+        .achievement {
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .achievement::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            opacity: 0.1;
+            border-radius: 50%;
+            transform: translate(20px, -20px);
+        }
+
+        /* Roadmap step */
+        .roadmap-step {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 28px;
+            bottom: -20px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .roadmap-step:last-child::before {
+            display: none;
+        }
+
+        .roadmap-marker {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+        }
+
+        .roadmap-step.completed .roadmap-marker {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .roadmap-step.active .roadmap-marker {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-dim);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="noise"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="card-glass mt-4 px-4 sm:px-6 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--secondary)] flex items-center justify-center">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-lg hidden sm:block" style="font-family: 'Space Grotesk'">CareerForge</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-1">
+                    <button class="nav-link active" data-page="home">Home</button>
+                    <button class="nav-link" data-page="interview">Interview</button>
+                    <button class="nav-link" data-page="resume">Resume</button>
+                    <button class="nav-link" data-page="career">Career Path</button>
+                    <button class="nav-link" data-page="progress">Progress</button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)]">
+                        <div class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></div>
+                        <span class="text-xs font-medium" style="color: var(--accent)">12 day streak</span>
+                    </div>
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--secondary)] flex items-center justify-center text-sm font-bold text-[var(--bg)]">
+                        JD
+                    </div>
+                    <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-[var(--bg)] hidden flex-col p-6 pt-20 no-print">
+        <button id="closeMobileMenu" class="absolute top-4 right-4 p-2" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="space-y-2">
+            <button class="nav-link w-full text-left text-lg" data-page="home">Home</button>
+            <button class="nav-link w-full text-left text-lg" data-page="interview">Interview</button>
+            <button class="nav-link w-full text-left text-lg" data-page="resume">Resume</button>
+            <button class="nav-link w-full text-left text-lg" data-page="career">Career Path</button>
+            <button class="nav-link w-full text-left text-lg" data-page="progress">Progress</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16 px-4 sm:px-6 max-w-7xl mx-auto">
+        
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <!-- Hero -->
+            <div class="text-center py-12 lg:py-20">
+                <div class="stagger inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border)] mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
+                    <span class="text-sm text-[var(--fg-muted)]">Trusted by 50,000+ job seekers worldwide</span>
+                </div>
+                
+                <h1 class="stagger text-4xl sm:text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Land Your Dream Job<br>
+                    <span style="color: var(--accent)">With AI-Powered Prep</span>
+                </h1>
+                
+                <p class="stagger text-lg sm:text-xl text-[var(--fg-muted)] max-w-2xl mx-auto mb-10">
+                    Practice interviews with AI, optimize your resume for ATS, and get personalized career guidance. 
+                    All in one platform designed to maximize your placement success.
+                </p>
+                
+                <div class="stagger flex flex-wrap justify-center gap-4 mb-16">
+                    <button class="btn-primary text-lg px-8 py-4" onclick="navigateTo('interview')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        Start Practice Interview
+                    </button>
+                    <button class="btn-secondary text-lg px-8 py-4" onclick="navigateTo('resume')">
+                        Analyze My Resume
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stagger grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="card p-6">
+                        <p class="stat-value" style="color: var(--accent)">94%</p>
+                        <p class="text-sm text-[var(--fg-muted)] mt-1">Success Rate</p>
+                    </div>
+                    <div class="card p-6">
+                        <p class="stat-value" style="color: var(--secondary)">2.5M+</p>
+                        <p class="text-sm text-[var(--fg-muted)] mt-1">Mock Interviews</p>
+                    </div>
+                    <div class="card p-6">
+                        <p class="stat-value" style="color: var(--tertiary)">150K+</p>
+                        <p class="text-sm text-[var(--fg-muted)] mt-1">Jobs Landed</p>
+                    </div>
+                    <div class="card p-6">
+                        <p class="stat-value">4.9</p>
+                        <p class="text-sm text-[var(--fg-muted)] mt-1">User Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Everything You Need</h2>
+                    <p class="text-[var(--fg-muted)]">Comprehensive tools to accelerate your career</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card feature-card p-6 cursor-pointer" onclick="navigateTo('interview')">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--accent-dim)] flex items-center justify-center mb-4">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">AI Mock Interviews</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Practice with realistic interview simulations. Get instant feedback on your answers.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="tag tag-accent">Behavioral</span>
+                            <span class="tag tag-secondary">Technical</span>
+                            <span class="tag tag-muted">System Design</span>
+                        </div>
+                    </div>
+
+                    <div class="card feature-card p-6 cursor-pointer" onclick="navigateTo('resume')">
+                        <div class="w-12 h-12 rounded-xl bg-[var(--secondary-dim)] flex items-center justify-center mb-4">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">ATS Resume Analyzer</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Upload your resume and get instant ATS compatibility score with optimization tips.</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span class="tag tag-accent">Keyword Analysis</span>
+                            <span class="tag tag-secondary">Format Check</span>
+                        </div>
+                    </div>
+
+                    <div class="card feature-card p-6 cursor-pointer" onclick="navigateTo('career')">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background: rgba(244, 114, 182, 0.1)">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--tertiary)" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"/>
+                                <line x1="18" y1="20" x2="18" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="16"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Career Path AI</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Get personalized career recommendations based on your skills and market trends.</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span class="tag tag-accent">Skill Gaps</span>
+                            <span class="tag tag-muted">Salary Insights</span>
+                        </div>
+                    </div>
+
+                    <div class="card feature-card p-6">
+                        <div class="w-12 h-12 rounded-xl bg-[rgba(251,191,36,0.1)] flex items-center justify-center mb-4">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Skill Assessment</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Identify skill gaps and get curated learning resources to bridge them.</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span class="tag tag-secondary">Quizzes</span>
+                            <span class="tag tag-muted">Learning Paths</span>
+                        </div>
+                    </div>
+
+                    <div class="card feature-card p-6">
+                        <div class="w-12 h-12 rounded-xl bg-[rgba(248,113,113,0.1)] flex items-center justify-center mb-4">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Real-time Feedback</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Get instant analysis of your interview performance with actionable insights.</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span class="tag tag-accent">Speech Analysis</span>
+                            <span class="tag tag-secondary">Body Language</span>
+                        </div>
+                    </div>
+
+                    <div class="card feature-card p-6">
+                        <div class="w-12 h-12 rounded-xl bg-[rgba(52,211,153,0.1)] flex items-center justify-center mb-4">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Progress Tracking</h3>
+                        <p class="text-sm text-[var(--fg-muted)]">Track your interview readiness with detailed analytics and progress reports.</p>
+                        <div class="flex items-center gap-2 mt-4">
+                            <span class="tag tag-accent">Analytics</span>
+                            <span class="tag tag-muted">Reports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company Logos -->
+            <div class="py-16 border-t border-[var(--border)]">
+                <p class="text-center text-sm text-[var(--fg-muted)] mb-8">Our users have landed jobs at</p>
+                <div class="flex flex-wrap justify-center items-center gap-8 lg:gap-12 opacity-50">
+                    <span class="text-xl font-bold">Google</span>
+                    <span class="text-xl font-bold">Meta</span>
+                    <span class="text-xl font-bold">Amazon</span>
+                    <span class="text-xl font-bold">Microsoft</span>
+                    <span class="text-xl font-bold">Apple</span>
+                    <span class="text-xl font-bold">Netflix</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Page -->
+        <section id="interview" class="page">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold mb-2">AI Mock Interview</h1>
+                        <p class="text-[var(--fg-muted)]">Practice with real interview questions and get instant AI feedback</p>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-2 text-sm">
+                        <span class="text-[var(--fg-muted)]">Session:</span>
+                        <span class="tag tag-accent">5 Questions</span>
+                    </div>
+                </div>
+
+                <!-- Interview Setup -->
+                <div id="interviewSetup" class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Configure Your Interview</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="text-sm text-[var(--fg-muted)] mb-2 block">Interview Type</label>
+                            <select id="interviewType" class="input-field">
+                                <option value="behavioral">Behavioral</option>
+                                <option value="technical">Technical</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm text-[var(--fg-muted)] mb-2 block">Experience Level</label>
+                            <select id="experienceLevel" class="input-field">
+                                <option value="entry">Entry Level (0-2 yrs)</option>
+                                <option value="mid">Mid Level (2-5 yrs)</option>
+                                <option value="senior">Senior (5+ yrs)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-sm text-[var(--fg-muted)] mb-2 block">Target Company</label>
+                            <select id="targetCompany" class="input-field">
+                                <option value="general">General</option>
+                                <option value="google">Google</option>
+                                <option value="meta">Meta</option>
+                                <option value="amazon">Amazon</option>
+                                <option value="startup">Startup</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary mt-6" onclick="startInterview()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        Begin Interview
+                    </button>
+                </div>
+
+                <!-- Interview Session -->
+                <div id="interviewSession" class="hidden">
+                    <!-- Progress -->
+                    <div class="card p-4 mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-[var(--fg-muted)]">Question <span id="currentQ">1</span> of <span id="totalQ">5</span></span>
+                            <div class="timer-ring w-10 h-10">
+                                <svg viewBox="0 0 36 36">
+                                    <circle cx="18" cy="18" r="16" fill="none" stroke="var(--bg-elevated)" stroke-width="3"/>
+                                    <circle id="timerCircle" cx="18" cy="18" r="16" fill="none" stroke="var(--accent)" stroke-width="3"
+                                        stroke-dasharray="100 100" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="interviewProgress" class="progress-fill bg-[var(--accent)]" style="width: 20%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="card p-6 mb-6">
+                        <div class="question-card mb-6">
+                            <p id="questionText" class="text-lg">Loading question...</p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="text-sm text-[var(--fg-muted)] mb-2 block">Your Answer</label>
+                            <textarea id="answerInput" class="input-field h-32 resize-none" placeholder="Type your answer here... Take your time to think through the question."></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <button class="btn-ghost text-sm" onclick="showHint()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                                Show Hint
+                            </button>
+                            <button class="btn-ghost text-sm" onclick="skipQuestion()">Skip Question</button>
+                            <button class="btn-primary ml-auto" onclick="submitAnswer()">Submit Answer</button>
+                        </div>
+
+                        <div id="hintBox" class="hidden mt-4 p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)]">
+                            <p class="text-sm"><span class="font-medium" style="color: var(--accent)">Hint:</span> <span id="hintText"></span></p>
+                        </div>
+                    </div>
+
+                    <!-- AI Feedback -->
+                    <div id="aiFeedback" class="hidden card p-6 mb-6">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 rounded-lg bg-[var(--accent-dim)] flex items-center justify-center">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold">AI Feedback</h3>
+                        </div>
+                        <div id="feedbackContent"></div>
+                    </div>
+                </div>
+
+                <!-- Interview Results -->
+                <div id="interviewResults" class="hidden">
+                    <div class="card p-6 mb-6">
+                        <div class="text-center mb-8">
+                            <div class="score-ring mx-auto mb-4">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--bg-elevated)" stroke-width="8"/>
+                                    <circle id="scoreCircle" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="8"
+                                        stroke-dasharray="0 251" stroke-linecap="round"/>
+                                </svg>
+                                <div class="score-ring-center">
+                                    <p id="finalScore" class="stat-value text-3xl">0</p>
+                                    <p class="text-xs text-[var(--fg-muted)]">Score</p>
+                                </div>
+                            </div>
+                            <h2 class="text-2xl font-bold mb-2">Interview Complete!</h2>
+                            <p class="text-[var(--fg-muted)]">Great job completing this practice session</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 rounded-lg bg-[var(--bg-elevated)]">
+                                <p class="text-sm text-[var(--fg-muted)]">Clarity</p>
+                                <p class="text-xl font-bold" style="color: var(--accent)" id="clarityScore">0%</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-[var(--bg-elevated)]">
+                                <p class="text-sm text-[var(--fg-muted)]">Structure</p>
+                                <p class="text-xl font-bold" style="color: var(--secondary)" id="structureScore">0%</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-[var(--bg-elevated)]">
+                                <p class="text-sm text-[var(--fg-muted)]">Depth</p>
+                                <p class="text-xl font-bold" style="color: var(--tertiary)" id="depthScore">0%</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button class="btn-secondary flex-1" onclick="resetInterview()">Practice Again</button>
+                            <button class="btn-primary flex-1" onclick="navigateTo('progress')">View Progress</button>
+                        </div>
+                    </div>
+
+                    <div class="card p-6">
+                        <h3 class="font-bold mb-4">Areas for Improvement</h3>
+                        <div id="improvementAreas"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Page -->
+        <section id="resume" class="page">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl lg:text-3xl font-bold mb-2">ATS Resume Analyzer</h1>
+                    <p class="text-[var(--fg-muted)]">Get instant feedback on your resume's ATS compatibility</p>
+                </div>
+
+                <!-- Upload Zone -->
+                <div id="resumeUpload" class="card p-8 mb-6">
+                    <div id="uploadZone" class="upload-zone">
+                        <svg class="mx-auto mb-4" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p class="font-semibold mb-2">Drop your resume here or click to upload</p>
+                        <p class="text-sm text-[var(--fg-muted)]">Supports PDF, DOC, DOCX (Max 5MB)</p>
+                        <input type="file" id="resumeInput" class="hidden" accept=".pdf,.doc,.docx">
+                    </div>
+
+                    <div id="uploadProgress" class="hidden mt-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-[var(--accent-dim)] flex items-center justify-center">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p id="uploadFileName" class="font-medium">resume.pdf</p>
+                                <p class="text-sm text-[var(--fg-muted)]">Analyzing...</p>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="uploadProgressFill" class="progress-fill bg-[var(--accent)]" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resume Results -->
+                <div id="resumeResults" class="hidden">
+                    <!-- Score Card -->
+                    <div class="card p-6 mb-6">
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <div class="score-ring">
+                                <svg width="100" height="100" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40" fill="none" stroke="var(--bg-elevated)" stroke-width="8"/>
+                                    <circle id="atsScoreCircle" cx="50" cy="50" r="40" fill="none" stroke="var(--accent)" stroke-width="8"
+                                        stroke-dasharray="0 251" stroke-linecap="round"/>
+                                </svg>
+                                <div class="score-ring-center">
+                                    <p id="atsScore" class="stat-value text-3xl">0</p>
+                                    <p class="text-xs text-[var(--fg-muted)]">ATS Score</p>
+                                </div>
+                            </div>
+                            <div class="flex-1 text-center sm:text-left">
+                                <h3 class="text-xl font-bold mb-2">ATS Compatibility</h3>
+                                <p id="atsVerdict" class="text-[var(--fg-muted)] mb-3">Your resume scored above average!</p>
+                                <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+                                    <span class="tag tag-accent" id="atsTag">Good Match</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyword Analysis -->
+                    <div class="card p-6 mb-6">
+                        <h3 class="font-bold mb-4">Keyword Analysis</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-[var(--fg-muted)] mb-3">Found Keywords</p>
+                                <div id="foundKeywords" class="flex flex-wrap gap-2"></div>
+                            </div>
+                            <div>
+                                <p class="text-sm text-[var(--fg-muted)] mb-3">Missing Keywords</p>
+                                <div id="missingKeywords" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Analysis -->
+                    <div class="card p-6 mb-6">
+                        <h3 class="font-bold mb-4">Section Analysis</h3>
+                        <div id="sectionAnalysis" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="card p-6">
+                        <h3 class="font-bold mb-4">Improvement Recommendations</h3>
+                        <div id="resumeRecommendations" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Path Page -->
+        <section id="career" class="page">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-8">
+                    <h1 class="text-2xl lg:text-3xl font-bold mb-2">Career Path Recommendations</h1>
+                    <p class="text-[var(--fg-muted)]">AI-powered career guidance based on your skills and goals</p>
+                </div>
+
+                <!-- Skills Input -->
+                <div class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Your Current Skills</h3>
+                    <div class="flex flex-wrap gap-2 mb-4" id="selectedSkills"></div>
+                    <div class="flex gap-2">
+                        <input type="text" id="skillInput" class="input-field flex-1" placeholder="Add a skill (e.g., Python, React, SQL)">
+                        <button class="btn-secondary" onclick="addSkill()">Add</button>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-sm text-[var(--fg-muted)] mb-2">Suggested skills:</p>
+                        <div class="flex flex-wrap gap-2" id="suggestedSkills"></div>
+                    </div>
+                </div>
+
+                <!-- Career Paths -->
+                <div class="mb-6">
+                    <h3 class="font-bold mb-4">Recommended Career Paths</h3>
+                    <div class="grid gap-4" id="careerPaths"></div>
+                </div>
+
+                <!-- Skill Gap Analysis -->
+                <div class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Skill Gap Analysis</h3>
+                    <div id="skillGaps"></div>
+                </div>
+
+                <!-- Learning Resources -->
+                <div class="card p-6">
+                    <h3 class="font-bold mb-4">Recommended Learning Resources</h3>
+                    <div class="grid sm:grid-cols-2 gap-4" id="learningResources"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Page -->
+        <section id="progress" class="page">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold mb-2">Your Progress</h1>
+                        <p class="text-[var(--fg-muted)]">Track your interview preparation journey</p>
+                    </div>
+                    <button class="btn-secondary" onclick="exportProgress()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export Report
+                    </button>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="card p-5">
+                        <p class="text-sm text-[var(--fg-muted)] mb-1">Interviews Completed</p>
+                        <p class="stat-value" style="color: var(--accent)">24</p>
+                        <p class="text-xs text-[var(--success)] mt-1">+3 this week</p>
+                    </div>
+                    <div class="card p-5">
+                        <p class="text-sm text-[var(--fg-muted)] mb-1">Avg Score</p>
+                        <p class="stat-value" style="color: var(--secondary)">78%</p>
+                        <p class="text-xs text-[var(--success)] mt-1">+5% improvement</p>
+                    </div>
+                    <div class="card p-5">
+                        <p class="text-sm text-[var(--fg-muted)] mb-1">Questions Practiced</p>
+                        <p class="stat-value" style="color: var(--tertiary)">156</p>
+                        <p class="text-xs text-[var(--fg-muted)] mt-1">All time</p>
+                    </div>
+                    <div class="card p-5">
+                        <p class="text-sm text-[var(--fg-muted)] mb-1">Current Streak</p>
+                        <p class="stat-value">12</p>
+                        <p class="text-xs text-[var(--accent)] mt-1">Personal best!</p>
+                    </div>
+                </div>
+
+                <!-- Progress Chart -->
+                <div class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Score Progress</h3>
+                    <div class="h-48" id="progressChart"></div>
+                </div>
+
+                <!-- Skill Progress -->
+                <div class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Skill Mastery</h3>
+                    <div id="skillProgress" class="space-y-4"></div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="card p-6 mb-6">
+                    <h3 class="font-bold mb-4">Achievements</h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="achievements"></div>
+                </div>
+
+                <!-- Recent Sessions -->
+                <div class="card p-6">
+                    <h3 class="font-bold mb-4">Recent Sessions</h3>
+                    <div id="recentSessions" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] py-8 px-4 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--accent)] to-[var(--secondary)] flex items-center justify-center">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.5">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                </div>
+                <span class="font-bold" style="font-family: 'Space Grotesk'">CareerForge AI</span>
+            </div>
+            <p class="text-sm text-[var(--fg-muted)]">Built for job seekers, by developers who landed their dream jobs.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ DATA ============
+        const interviewQuestions = {
+            behavioral: [
+                { q: "Tell me about a time you faced a significant challenge at work. How did you handle it?", hint: "Use the STAR method: Situation, Task, Action, Result. Focus on your specific contribution." },
+                { q: "Describe a situation where you had to work with a difficult team member.", hint: "Emphasize empathy, communication strategies, and the positive outcome you achieved." },
+                { q: "Tell me about a project you're particularly proud of.", hint: "Highlight the impact, your role, and what you learned from the experience." },
+                { q: "Describe a time when you had to learn something new quickly.", hint: "Focus on your learning process, resources used, and how you applied the knowledge." },
+                { q: "Tell me about a time you failed. What did you learn?", hint: "Be honest, show self-awareness, and emphasize growth and what you'd do differently." }
+            ],
+            technical: [
+                { q: "Explain how you would design a URL shortening service like bit.ly.", hint: "Consider: database schema, hashing algorithm, caching, rate limiting, and scalability." },
+                { q: "What's the difference between SQL and NoSQL databases? When would you use each?", hint: "Discuss ACID properties, scalability, data structure, and use case examples." },
+                { q: "How would you optimize a slow-loading web application?", hint: "Consider: database queries, caching, CDN, lazy loading, code splitting, image optimization." },
+                { q: "Explain the concept of microservices architecture and its trade-offs.", hint: "Discuss: scalability, deployment independence, complexity, network latency, data consistency." },
+                { q: "How would you handle authentication in a web application?", hint: "Cover: JWT, sessions, OAuth, refresh tokens, secure storage, and common vulnerabilities." }
+            ]
+        };
+
+        const careerPaths = [
+            { 
+                title: "Senior Software Engineer", 
+                match: 92, 
+                salary: "$150k - $200k",
+                growth: "High demand",
+                skills: ["System Design", "Leadership", "Code Review", "Mentoring"],
+                gap: ["System Design", "Cloud Architecture"]
+            },
+            { 
+                title: "Tech Lead", 
+                match: 78, 
+                salary: "$160k - $220k",
+                growth: "Growing demand",
+                skills: ["Architecture", "Team Management", "Stakeholder Communication"],
+                gap: ["Team Management", "Project Planning"]
+            },
+            { 
+                title: "Staff Engineer", 
+                match: 65, 
+                salary: "$200k - $280k",
+                growth: "High demand",
+                skills: ["Technical Strategy", "Cross-team Collaboration", "Technical Vision"],
+                gap: ["Technical Strategy", "Organizational Influence"]
+            }
+        ];
+
+        const keywords = {
+            found: ["JavaScript", "React", "Node.js", "Python", "Git", "REST API", "Agile", "Teamwork"],
+            missing: ["AWS", "TypeScript", "Docker", "Kubernetes", "CI/CD", "Microservices"]
+        };
+
+        const sectionAnalysis = [
+            { name: "Contact Info", score: 100, status: "complete" },
+            { name: "Summary", score: 85, status: "good" },
+            { name: "Experience", score: 90, status: "good" },
+            { name: "Skills", score: 75, status: "needs-improvement" },
+            { name: "Education", score: 100, status: "complete" }
+        ];
+
+        const resumeRecommendations = [
+            { priority: "high", text: "Add quantifiable achievements to your experience section (e.g., 'Increased performance by 40%')" },
+            { priority: "high", text: "Include missing ATS keywords: AWS, TypeScript, Docker" },
+            { priority: "medium", text: "Expand your skills section with technical proficiencies" },
+            { priority: "medium", text: "Add a certifications section to highlight credentials" },
+            { priority: "low", text: "Consider adding links to your GitHub or portfolio" }
+        ];
+
+        const learningResources = [
+            { title: "System Design Primer", type: "GitHub Repository", duration: "Self-paced", url: "#" },
+            { title: "AWS Certified Solutions Architect", type: "Certification", duration: "60 hours", url: "#" },
+            { title: "Docker & Kubernetes Course", type: "Online Course", duration: "25 hours", url: "#" },
+            { title: "Technical Leadership Program", type: "Course Series", duration: "40 hours", url: "#" }
+        ];
+
+        const achievements = [
+            { title: "First Interview", desc: "Complete your first mock interview", unlocked: true },
+            { title: "Week Warrior", desc: "7-day practice streak", unlocked: true },
+            { title: "Rising Star", desc: "Score above 80%", unlocked: true },
+            { title: "Consistent", desc: "14-day practice streak", unlocked: true },
+            { title: "Expert", desc: "Complete 50 interviews", unlocked: false },
+            { title: "Perfectionist", desc: "Score 100% on an interview", unlocked: false }
+        ];
+
+        const recentSessions = [
+            { type: "Behavioral", score: 82, date: "Today", duration: "15 min" },
+            { type: "Technical", score: 75, date: "Yesterday", duration: "20 min" },
+            { type: "Mixed", score: 88, date: "2 days ago", duration: "18 min" }
+        ];
+
+        const skillProgressData = [
+            { name: "Communication", progress: 85 },
+            { name: "Technical Knowledge", progress: 78 },
+            { name: "Problem Solving", progress: 90 },
+            { name: "Leadership", progress: 65 },
+            { name: "System Design", progress: 55 }
+        ];
+
+        const progressData = [65, 70, 68, 75, 78, 82, 80, 85, 83, 88, 85, 90];
+
+        // ============ STATE ============
+        let currentPage = 'home';
+        let userSkills = ['JavaScript', 'React', 'Node.js', 'Python', 'SQL'];
+        let currentQuestionIndex = 0;
+        let currentQuestions = [];
+        let interviewAnswers = [];
+
+        // ============ INITIALIZATION ============
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeNavigation();
+            initializeMobileMenu();
+            initializeResumeUpload();
+            renderCareerPaths();
+            renderSkillGaps();
+            renderLearningResources();
+            renderProgressChart();
+            renderSkillProgress();
+            renderAchievements();
+            renderRecentSessions();
+            renderSelectedSkills();
+            renderSuggestedSkills();
+            animateStagger();
+        });
+
+        // ============ NAVIGATION ============
+        function initializeNavigation() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    const page = link.dataset.page;
+                    if (page) navigateTo(page);
+                });
+            });
+        }
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+
+            // Update nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+
+            // Update pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            document.getElementById('mobileMenu').classList.remove('flex');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Re-animate
+            setTimeout(animateStagger, 100);
+        }
+
+        function initializeMobileMenu() {
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            const closeBtn = document.getElementById('closeMobileMenu');
+            const menu = document.getElementById('mobileMenu');
+
+            menuBtn.addEventListener('click', () => {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+            });
+
+            closeBtn.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            });
+        }
+
+        // ============ INTERVIEW ============
+        function startInterview() {
+            const type = document.getElementById('interviewType').value;
+            currentQuestions = type === 'mixed' 
+                ? [...interviewQuestions.behavioral.slice(0, 3), ...interviewQuestions.technical.slice(0, 2)]
+                : interviewQuestions[type];
+            
+            currentQuestionIndex = 0;
+            interviewAnswers = [];
+
+            document.getElementById('interviewSetup').classList.add('hidden');
+            document.getElementById('interviewSession').classList.remove('hidden');
+            document.getElementById('interviewResults').classList.add('hidden');
+            document.getElementById('aiFeedback').classList.add('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = question.q;
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQ').textContent = currentQuestions.length;
+            document.getElementById('interviewProgress').style.width = 
+                ((currentQuestionIndex + 1) / currentQuestions.length * 100) + '%';
+            document.getElementById('answerInput').value = '';
+            document.getElementById('hintBox').classList.add('hidden');
+            document.getElementById('aiFeedback').classList.add('hidden');
+        }
+
+        function showHint() {
+            const question = currentQuestions[currentQuestionIndex];
+            document.getElementById('hintText').textContent = question.hint;
+            document.getElementById('hintBox').classList.remove('hidden');
+        }
+
+        function submitAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            if (!answer) return;
+
+            interviewAnswers.push({ question: currentQuestions[currentQuestionIndex], answer });
+
+            // Show AI feedback
+            const feedback = generateFeedback(answer);
+            document.getElementById('aiFeedback').classList.remove('hidden');
+            document.getElementById('feedbackContent').innerHTML = feedback;
+
+            // Move to next question after delay
+            setTimeout(() => {
+                if (currentQuestionIndex < currentQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2000);
+        }
+
+        function generateFeedback(answer) {
+            const scores = {
+                clarity: Math.floor(Math.random() * 20) + 70,
+                structure: Math.floor(Math.random() * 20) + 70,
+                depth: Math.floor(Math.random() * 20) + 70
+            };
+
+            return `
+                <div class="grid grid-cols-3 gap-4 mb-4">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold" style="color: var(--accent)">${scores.clarity}%</p>
+                        <p class="text-xs text-[var(--fg-muted)]">Clarity</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold" style="color: var(--secondary)">${scores.structure}%</p>
+                        <p class="text-xs text-[var(--fg-muted)]">Structure</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold" style="color: var(--tertiary)">${scores.depth}%</p>
+                        <p class="text-xs text-[var(--fg-muted)]">Depth</p>
+                    </div>
+                </div>
+                <p class="text-sm text-[var(--fg-muted)]">
+                    ${scores.clarity > 80 ? 'Your answer was clear and concise.' : 'Consider making your response more concise.'} 
+                    ${scores.structure > 80 ? 'Great use of structured response.' : 'Try using the STAR method for better structure.'}
+                </p>
+            `;
+        }
+
+        function skipQuestion() {
+            interviewAnswers.push({ question: currentQuestions[currentQuestionIndex], answer: '[Skipped]' });
+            if (currentQuestionIndex < currentQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('interviewSession').classList.add('hidden');
+            document.getElementById('interviewResults').classList.remove('hidden');
+
+            const finalScore = Math.floor(Math.random() * 20) + 75;
+            const circumference = 2 * Math.PI * 40;
+            const offset = circumference - (finalScore / 100 * circumference);
+
+            setTimeout(() => {
+                document.getElementById('scoreCircle').style.strokeDasharray = `${circumference - offset} ${circumference}`;
+                document.getElementById('finalScore').textContent = finalScore;
+                document.getElementById('clarityScore').textContent = Math.floor(Math.random() * 15) + 75 + '%';
+                document.getElementById('structureScore').textContent = Math.floor(Math.random() * 15) + 70 + '%';
+                document.getElementById('depthScore').textContent = Math.floor(Math.random() * 15) + 72 + '%';
+            }, 300);
+
+            const improvements = [
+                "Practice more system design questions",
+                "Add more specific metrics to your answers",
+                "Improve response structure with STAR method",
+                "Work on concise communication"
+            ];
+
+            document.getElementById('improvementAreas').innerHTML = improvements.map(i => `
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-[var(--bg-elevated)]">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span class="text-sm">${i}</span>
+                </div>
+            `).join('');
+        }
+
+        function resetInterview() {
+            document.getElementById('interviewSetup').classList.remove('hidden');
+            document.getElementById('interviewSession').classList.add('hidden');
+            document.getElementById('interviewResults').classList.add('hidden');
+        }
+
+        // ============ RESUME ============
+        function initializeResumeUpload() {
+            const uploadZone = document.getElementById('uploadZone');
+            const resumeInput = document.getElementById('resumeInput');
+
+            uploadZone.addEventListener('click', () => resumeInput.click());
+
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                if (e.dataTransfer.files.length) {
+                    handleResumeUpload(e.dataTransfer.files[0]);
+                }
+            });
+
+            resumeInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleResumeUpload(e.target.files[0]);
+                }
+            });
+        }
+
+        function handleResumeUpload(file) {
+            document.getElementById('uploadZone').classList.add('hidden');
+            document.getElementById('uploadProgress').classList.remove('hidden');
+            document.getElementById('uploadFileName').textContent = file.name;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(showResumeResults, 500);
+                }
+                document.getElementById('uploadProgressFill').style.width = progress + '%';
+            }, 200);
+        }
+
+        function showResumeResults() {
+            document.getElementById('resumeResults').classList.remove('hidden');
+
+            const atsScore = Math.floor(Math.random() * 20) + 72;
+            const circumference = 2 * Math.PI * 40;
+            const offset = circumference - (atsScore / 100 * circumference);
+
+            setTimeout(() => {
+                document.getElementById('atsScoreCircle').style.strokeDasharray = `${circumference - offset} ${circumference}`;
+                document.getElementById('atsScore').textContent = atsScore;
+            }, 300);
+
+            document.getElementById('atsVerdict').textContent = atsScore > 80 
+                ? 'Excellent! Your resume is well-optimized for ATS.'
+                : atsScore > 60 
+                    ? 'Good, but there\'s room for improvement.'
+                    : 'Your resume needs optimization for better ATS compatibility.';
+
+            // Keywords
+            document.getElementById('foundKeywords').innerHTML = keywords.found.map(k => 
+                `<span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>${k}</span>`
+            ).join('');
+
+            document.getElementById('missingKeywords').innerHTML = keywords.missing.map(k => 
+                `<span class="skill-badge" style="border-color: var(--warning)"><span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>${k}</span>`
+            ).join('');
+
+            // Section analysis
+            document.getElementById('sectionAnalysis').innerHTML = sectionAnalysis.map(s => `
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm">${s.name}</span>
+                        <span class="text-sm font-medium" style="color: ${s.score >= 90 ? 'var(--success)' : s.score >= 75 ? 'var(--accent)' : 'var(--warning)'}">${s.score}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${s.score}%; background: ${s.score >= 90 ? 'var(--success)' : s.score >= 75 ? 'var(--accent)' : 'var(--warning)'}"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Recommendations
+            document.getElementById('resumeRecommendations').innerHTML = resumeRecommendations.map(r => `
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-[var(--bg-elevated)]">
+                    <span class="tag ${r.priority === 'high' ? 'tag-accent' : r.priority === 'medium' ? 'tag-secondary' : 'tag-muted'}">${r.priority.toUpperCase()}</span>
+                    <span class="text-sm">${r.text}</span>
+                </div>
+            `).join('');
+        }
+
+        // ============ CAREER PATH ============
+        function renderSelectedSkills() {
+            document.getElementById('selectedSkills').innerHTML = userSkills.map(s => `
+                <span class="skill-badge">
+                    ${s}
+                    <button onclick="removeSkill('${s}')" class="ml-1 text-[var(--fg-muted)] hover:text-[var(--fg)]">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function renderSuggestedSkills() {
+            const suggested = ['TypeScript', 'AWS', 'Docker', 'GraphQL', 'MongoDB', 'Kubernetes'];
+            document.getElementById('suggestedSkills').innerHTML = suggested.map(s => `
+                <button onclick="addSkillDirect('${s}')" class="tag tag-muted hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] cursor-pointer transition-colors">${s}</button>
+            `).join('');
+        }
+
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value.trim();
+            if (skill && !userSkills.includes(skill)) {
+                userSkills.push(skill);
+                renderSelectedSkills();
+                input.value = '';
+            }
+        }
+
+        function addSkillDirect(skill) {
+            if (!userSkills.includes(skill)) {
+                userSkills.push(skill);
+                renderSelectedSkills();
+            }
+        }
+
+        function removeSkill(skill) {
+            userSkills = userSkills.filter(s => s !== skill);
+            renderSelectedSkills();
+        }
+
+        function renderCareerPaths() {
+            document.getElementById('careerPaths').innerHTML = careerPaths.map(path => `
+                <div class="card p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h4 class="font-bold text-lg">${path.title}</h4>
+                            <p class="text-sm text-[var(--fg-muted)]">${path.salary}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold" style="color: var(--accent)">${path.match}%</p>
+                            <p class="text-xs text-[var(--fg-muted)]">match</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-[var(--success)] mb-3">${path.growth}</p>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        ${path.skills.map(s => `<span class="tag tag-muted">${s}</span>`).join('')}
+                    </div>
+                    <p class="text-sm text-[var(--fg-muted)]">
+                        <span style="color: var(--warning)">Skills to develop:</span> ${path.gap.join(', ')}
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function renderSkillGaps() {
+            const gaps = [
+                { skill: 'System Design', importance: 95, resources: 12 },
+                { skill: 'Cloud Architecture', importance: 88, resources: 8 },
+                { skill: 'Team Management', importance: 75, resources: 15 },
+                { skill: 'Technical Strategy', importance: 70, resources: 6 }
+            ];
+
+            document.getElementById('skillGaps').innerHTML = gaps.map(g => `
+                <div class="flex items-center gap-4 py-3 border-b border-[var(--border)] last:border-0">
+                    <div class="flex-1">
+                        <p class="font-medium">${g.skill}</p>
+                        <p class="text-sm text-[var(--fg-muted)]">${g.resources} resources available</p>
+                    </div>
+                    <div class="w-24">
+                        <div class="progress-bar">
+                            <div class="progress-fill bg-[var(--accent)]" style="width: ${g.importance}%"></div>
+                        </div>
+                        <p class="text-xs text-[var(--fg-muted)] mt-1">${g.importance}% important</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLearningResources() {
+            document.getElementById('learningResources').innerHTML = learningResources.map(r => `
+                <div class="p-4 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer">
+                    <p class="font-medium mb-1">${r.title}</p>
+                    <div class="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
+                        <span class="tag tag-secondary text-xs">${r.type}</span>
+                        <span>${r.duration}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ PROGRESS ============
+        function renderProgressChart() {
+            const container = document.getElementById('progressChart');
+            const width = container.offsetWidth || 600;
+            const height = 180;
+            const maxVal = Math.max(...progressData);
+            const minVal = Math.min(...progressData) - 10;
+            const range = maxVal - minVal;
+
+            const points = progressData.map((val, i) => {
+                const x = (i / (progressData.length - 1)) * width;
+                const y = height - ((val - minVal) / range) * height * 0.8 - 20;
+                return `${x},${y}`;
+            }).join(' ');
+
+            const areaPoints = `0,${height} ${points} ${width},${height}`;
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="rgba(163, 230, 53, 0.3)"/>
+                            <stop offset="100%" stop-color="rgba(163, 230, 53, 0)"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="${areaPoints}" fill="url(#chartGrad)"/>
+                    <polyline points="${points}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+                    ${progressData.map((val, i) => {
+                        const x = (i / (progressData.length - 1)) * width;
+                        const y = height - ((val - minVal) / range) * height * 0.8 - 20;
+                        return `<circle cx="${x}" cy="${y}" r="4" fill="var(--accent)"/>`;
+                    }).join('')}
+                </svg>
+                <div class="flex justify-between text-xs text-[var(--fg-muted)] mt-2">
+                    <span>Jan</span>
+                    <span>Mar</span>
+                    <span>May</span>
+                    <span>Jul</span>
+                    <span>Sep</span>
+                    <span>Nov</span>
+                </div>
+            `;
+        }
+
+        function renderSkillProgress() {
+            document.getElementById('skillProgress').innerHTML = skillProgressData.map(s => `
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm">${s.name}</span>
+                        <span class="text-sm font-medium" style="color: var(--accent)">${s.progress}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill bg-gradient-to-r from-[var(--accent)] to-[var(--secondary)]" style="width: ${s.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            document.getElementById('achievements').innerHTML = achievements.map(a => `
+                <div class="achievement ${a.unlocked ? '' : 'opacity-50'}">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg ${a.unlocked ? 'bg-[var(--accent)]' : 'bg-[var(--bg-elevated)]'} flex items-center justify-center">
+                            ${a.unlocked 
+                                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+                                : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+                            }
+                        </div>
+                        <div>
+                            <p class="font-medium">${a.title}</p>
+                            <p class="text-xs text-[var(--fg-muted)]">${a.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRecentSessions() {
+            document.getElementById('recentSessions').innerHTML = recentSessions.map(s => `
+                <div class="flex items-center gap-4 p-4 rounded-lg bg-[var(--bg-elevated)]">
+                    <div class="w-10 h-10 rounded-lg bg-[var(--accent-dim)] flex items-center justify-center">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-medium">${s.type} Interview</p>
+                        <p class="text-sm text-[var(--fg-muted)]">${s.date} · ${s.duration}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-lg font-bold" style="color: var(--accent)">${s.score}%</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function exportProgress() {
+            window.print();
+        }
+
+        // ============ ANIMATIONS ============
+        function animateStagger() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.stagger').forEach(item => {
+                item.classList.remove('visible');
+                observer.observe(item);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('mobileMenu').classList.add('hidden');
+                document.getElementById('mobileMenu').classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
